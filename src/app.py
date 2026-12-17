@@ -121,5 +121,11 @@ def unregister_from_activity(activity_name: str, email: str):
             detail="Student is not signed up for this activity"
         )
 
-    activity["participants"].remove(email)
+    try:
+        activity["participants"].remove(email)
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Student is not signed up for this activity"
+        ) from None
     return {"message": f"Unregistered {email} from {activity_name}"}
